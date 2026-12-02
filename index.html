@@ -1,27 +1,31 @@
 <!doctype html>
-<html lang="es" data-mode="light">
+<html lang="es" data-mode="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Roderick Grez · Portafolio</title>
-<meta name="description" content="Portafolio de Roderick Grez: herramientas web, proyectos y trayectoria. Portfolio of web tools, projects and background.">
-<meta name="theme-color" content="#12313b">
+<meta name="description" content="Portafolio de Roderick Grez, estudiante de Ingeniería Civil en Computación e Informática: proyectos web, fotografía y trayectoria.">
+<meta name="theme-color" content="#0B0D11">
 <meta property="og:title" content="Roderick Grez · Portafolio"><meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312313b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23e9c98a'%3ERG%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/styles.css?v=4">
+<meta property="og:description" content="Construyo firme, creo con luz. Proyectos web, fotografía y trayectoria.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0D11'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' text-anchor='middle' fill='%23F2A33A'%3ERG%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/foto/retrato-800.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="assets/css/styles.css?v=6">
+<script>/* aplica tema y preferencias antes de pintar para evitar parpadeos */try{var p=JSON.parse(localStorage.getItem('rg-prefs')||'{}');document.documentElement.dataset.mode=p.theme==='light'?'light':p.theme==='auto'&&matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main" data-t="skip">Saltar al contenido</a>
-<header class="top">
+<header class="top" id="top-bar">
  <div class="bar w">
-  <a class="brand" href="#top" aria-label="Roderick Grez">RG</a>
+  <a class="brand" href="#top" aria-label="Roderick Grez · inicio"><span class="brand-mark" aria-hidden="true">RG</span></a>
   <button id="menu" class="icon menu" type="button" aria-expanded="false" aria-controls="nav" data-al="menu"><span></span></button>
   <nav id="nav" aria-label="Principal">
-   <a href="#about" data-t="n_about">Sobre mí</a><a href="#projects" data-t="n_proj">Proyectos</a><a href="#skills" data-t="n_skill">Competencias</a><a href="#exp" data-t="n_exp">Trayectoria</a>
+   <a href="#how" data-t="n_how">Cómo trabajo</a><a href="#projects" data-t="n_proj">Proyectos</a><a href="#move" data-t="n_move">Lo que me mueve</a><a href="#about" data-t="n_about">Sobre mí</a><a href="#exp" data-t="n_exp">Trayectoria</a>
   </nav>
   <div class="ctl">
    <div class="seg" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button></div>
-   <button id="a11y" class="icon" type="button" aria-expanded="false" aria-controls="panel" data-al="n_a11y"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><circle cx="12" cy="7.500" r="1.200" fill="currentColor"/><path d="M7 10.500l5 1.200 5-1.200M12 11.700v3.300m0 0l-2.200 3.500M12 15l2.200 3.500"/></svg></button>
+   <button id="a11y" class="icon" type="button" aria-expanded="false" aria-controls="panel" data-al="n_a11y"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/><path d="M7 10.5l5 1.2 5-1.2M12 11.7V15m0 0l-2.2 3.5M12 15l2.2 3.5"/></svg></button>
   </div>
  </div>
  <div id="panel" class="panel" role="dialog" aria-labelledby="p-t" hidden>
@@ -36,25 +40,94 @@
   <div class="row"><button id="reset" class="btn ghost" type="button" data-t="p_reset">Restablecer</button><button id="close" class="btn" type="button" data-t="close">Cerrar</button></div>
  </div>
 </header>
+
 <main id="main">
- <section id="top" class="hero w">
+ <!-- Portada -->
+ <section id="top" class="hero w" aria-labelledby="hero-name">
   <div class="hero-t">
-   <h1>Roderick<br>Grez</h1>
-   <p id="hero-sub" class="lead">Estudiante de Ingeniería en Computación e Informática. Construyo herramientas web y resuelvo problemas técnicos.</p>
-   <div class="cta"><a class="btn" href="#projects" data-t="h_cta">Ver proyectos</a><a class="btn ghost" href="#cv" data-t="h_cv">Descargar CV</a></div>
-   <p id="ig" class="ig"></p>
+   <p class="eyebrow mono" data-t="eyebrow" data-r>Ingeniería Civil en Computación e Informática · Chile</p>
+   <h1 id="hero-name" data-r><span>Roderick</span> <span class="ln2">Grez</span></h1>
+   <blockquote class="motto" data-r><p id="motto" class="serif"></p><cite id="motto-ref" class="mono"></cite></blockquote>
+   <p id="hero-sub" class="lead" data-t="h_sub" data-r></p>
+   <div class="cta" data-r><a class="btn" href="#projects" data-t="h_cta">Ver proyectos</a><a class="btn ghost" href="#cv" data-t="h_cv">Descargar CV</a></div>
   </div>
-  <figure class="photo"><img src="assets/img/roderick.jpg" width="280" height="280" alt="Retrato de Roderick Grez / Portrait of Roderick Grez"></figure>
-  <ul id="stats" class="stats"></ul>
+  <figure class="portrait" id="portrait">
+   <div class="frame"><img id="hero-img" alt="" width="800" height="1000" fetchpriority="high" decoding="async"></div>
+   <svg class="marks" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true">
+    <path class="draw" d="M-4 6H8M6 -4V8M92 -4V8M104 6H92M-4 119H8M6 129V117M92 129V117M104 119H92"/>
+    <path class="draw dim" d="M108 0V125M106 0H110M106 125H110"/>
+   </svg>
+   <figcaption class="mono" id="hero-cap"></figcaption>
+  </figure>
+  <ul id="stats" class="stats mono"></ul>
  </section>
- <section id="about" class="sec w"><h2 data-t="t_about">Sobre mí</h2><div class="two"><div id="about-text" class="prose"></div><dl id="facts" class="facts"></dl></div></section>
- <section id="projects" class="sec w"><h2 data-t="t_proj">Proyectos</h2><p class="sub" data-t="t_proj_s"></p><div id="filters" class="filters" role="group" aria-label="Filtro"></div><ul id="grid" class="grid"></ul></section>
- <section id="skills" class="sec w"><h2 data-t="t_skill">Competencias</h2><div id="skill-list" class="skills"></div></section>
- <section id="exp" class="sec w"><h2 data-t="t_exp">Trayectoria</h2><ol id="exp-list" class="tl"></ol><h2 class="h2b" data-t="t_edu">Formación</h2><ol id="edu" class="tl"></ol></section>
+
+ <!-- Franja de firma -->
+ <section class="band" aria-labelledby="band-t">
+  <img id="band-img" class="px" alt="" width="1080" height="1080" loading="lazy" decoding="async">
+  <div class="band-t w"><p class="mono cap" id="band-cap"></p><h2 id="band-t" class="serif" data-t="band_t" data-r></h2><p data-t="band_x" data-r></p></div>
+ </section>
+
+ <!-- Cómo trabajo -->
+ <section id="how" class="sec w" aria-labelledby="how-h">
+  <header class="sec-h"><p class="num mono">01</p><h2 id="how-h" data-t="t_how" data-r>Cómo trabajo</h2><p class="sub" data-t="t_how_s" data-r></p></header>
+  <ol id="steps" class="steps"></ol>
+ </section>
+
+ <!-- Proyectos -->
+ <section id="projects" class="sec w" aria-labelledby="proj-h">
+  <header class="sec-h"><p class="num mono">02</p><h2 id="proj-h" data-t="t_proj" data-r>Proyectos</h2><p class="sub" data-t="t_proj_s" data-r></p></header>
+  <div id="filters" class="filters" role="group" aria-label="Filtro"></div>
+  <ul id="grid" class="bento"></ul>
+ </section>
+
+ <!-- Lo que me mueve -->
+ <section id="move" class="sec w move" aria-labelledby="move-h">
+  <div class="move-t">
+   <header class="sec-h"><p class="num mono">03</p><h2 id="move-h" data-t="t_move" data-r>Lo que me mueve</h2></header>
+   <blockquote class="verse" data-r><p id="verse" class="serif"></p><cite id="verse-ref" class="mono"></cite></blockquote>
+   <p data-t="t_move_x" data-r></p>
+   <p class="tag mono" data-t="t_move_tag" data-r></p>
+  </div>
+  <ul id="posters" class="posters"></ul>
+ </section>
+
+ <!-- Mirar el mundo -->
+ <section id="world" class="sec world" aria-labelledby="world-h">
+  <header class="sec-h w"><p class="num mono">04</p><h2 id="world-h" data-t="t_world" data-r>Mirar el mundo</h2><p class="sub" data-t="t_world_x" data-r></p><p data-r><a class="link" id="world-cta" href="https://goderickgrez-um.github.io/Gallery-tsf/" target="_blank" rel="noopener noreferrer"></a></p></header>
+  <ul id="strip" class="strip" tabindex="0" data-al="strip"></ul>
+ </section>
+
+ <!-- Sobre mí -->
+ <section id="about" class="sec w" aria-labelledby="about-h">
+  <header class="sec-h"><p class="num mono">05</p><h2 id="about-h" data-t="t_about" data-r>Sobre mí</h2></header>
+  <div class="about">
+   <div><div id="about-text" class="prose" data-r></div><dl id="facts" class="facts" data-r></dl></div>
+   <figure class="about-photo" data-r><img id="about-img" alt="" width="720" height="1280" loading="lazy" decoding="async"><figcaption class="mono" id="about-cap"></figcaption></figure>
+  </div>
+  <h3 class="h3" data-t="t_skill" data-r>Competencias</h3>
+  <div id="skill-list" class="skills"></div>
+ </section>
+
+ <!-- Trayectoria -->
+ <section id="exp" class="sec w" aria-labelledby="exp-h">
+  <header class="sec-h"><p class="num mono">06</p><h2 id="exp-h" data-t="t_exp" data-r>Trayectoria</h2></header>
+  <ol id="exp-list" class="tl"></ol>
+  <h3 class="h3" data-t="t_edu" data-r>Formación</h3>
+  <ol id="edu" class="tl"></ol>
+ </section>
 </main>
-<footer id="cv" class="foot"><div class="w"><h2 data-t="cv_t">Descarga mi currículum</h2><p data-t="cv_s"></p><a id="cv-btn" class="btn big" href="assets/cv/CV_Roderick_Grez_General.pdf" data-t="cv_b">Descargar currículum</a><p class="fine" data-t="foot"></p></div></footer>
-<noscript><p class="w">Activa JavaScript para ver el portafolio. Enlaces: <a href="https://goderickgrez-um.github.io/Gallery-tsf/">Galería</a>, <a href="https://goderickgrez-um.github.io/3DDice/">Dados 3D</a>, <a href="https://goderickgrez-um.github.io/NaipeStudio/">Naipe</a>, <a href="https://goderickgrez-um.github.io/TierlistGenerator/">Escalafón</a>, <a href="https://goderickgrez-um.github.io/ColorSeparator/">Separador de capas</a>.</p></noscript>
-<script src="data/i18n.js?v=4"></script><script src="data/profile.js?v=4"></script><script src="data/projects.js?v=4"></script>
-<script src="assets/js/prefs.js?v=4"></script><script src="assets/js/art.js?v=4"></script><script src="assets/js/render.js?v=4"></script><script src="assets/js/app.js?v=4"></script>
+
+<footer id="cv" class="foot">
+ <img id="close-img" class="px" alt="" width="2200" height="1652" loading="lazy" decoding="async">
+ <div class="foot-t w">
+  <h2 data-t="cv_t" data-r>Hablemos de tu próximo proyecto</h2><p data-t="cv_s" data-r></p>
+  <div class="cta" data-r><a id="cv-btn" class="btn big" href="assets/cv/CV_Roderick_Grez_General.pdf" download data-t="cv_b">Descargar currículum</a><a id="ig" class="btn ghost big" target="_blank" rel="noopener noreferrer"></a></div>
+  <p class="fine mono"><span data-t="foot"></span> <span id="close-cap"></span></p>
+ </div>
+</footer>
+<noscript><p class="w">Activa JavaScript para ver el portafolio completo. Proyectos: <a href="https://goderickgrez-um.github.io/Gallery-tsf/">Galería 3D</a>, <a href="https://goderickgrez-um.github.io/diplomastudio/">Diplomas Studio</a>, <a href="https://goderickgrez-um.github.io/NaipeStudio/">Naipe</a>, <a href="https://goderickgrez-um.github.io/3DDice/">Dados 3D</a>, <a href="https://goderickgrez-um.github.io/PaperfontStudio/">Paper Font Studio</a>, <a href="https://goderickgrez-um.github.io/TierlistGenerator/">Escalafón</a>, <a href="https://goderickgrez-um.github.io/ColorSeparator/">Separador de capas</a>. <a href="assets/cv/CV_Roderick_Grez_General.pdf">Currículum</a>.</p></noscript>
+<script src="data/i18n.js?v=6"></script><script src="data/profile.js?v=6"></script><script src="data/projects.js?v=6"></script>
+<script src="assets/js/prefs.js?v=6"></script><script src="assets/js/render.js?v=6"></script><script src="assets/js/app.js?v=6"></script>
 </body>
 </html>
